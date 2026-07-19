@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanctify Office Location</title>
+  
+  <!-- FontAwesome for the UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* 1. Global Page Styles (Dark Aesthetic Layout) */
+    body {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .office-section-container {
+      width: 100%;
+      max-width: 850px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* 2. Top Header Elements */
+    .header-block {
+      text-align: center;
+      /* border-top: 2px dashed #333;
+      border-bottom: 2px dashed #333;
+      padding: 15px 0; */
+    }
+    /* .logo-container {
+      margin-bottom: 0px;
+    } */
+    .logo-container img {
+      max-width: 200px; /* Adjust this value based on your actual logo image size */
+      height: auto;
+      display: inline-block;
+    }
+    /* .main-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+    } */
+    /* .subtitle-text {
+      color: #aaa;
+      font-size: 15px;
+      margin: 0;
+    } */
+
+    /* 3. Central Map Container Element */
+    .interactive-map-frame {
+      /* position: relative;  */
+      width: 100%; 
+      height: 400px; 
+      border-radius: 16px; 
+      overflow: hidden; 
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+      border: 1px solid #333;
+    }
+    .interactive-map-frame iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      /* Shifting map colors into a vivid custom color spectrum */
+      filter: hue-rotate(45deg) saturate(1.5) contrast(1.05);
+    }
+
+    /* 4. Bottom Split Layout Structure */
+    .info-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+    }
+
+    /* Content Detail Box (Left Column) */
+    .agency-card-box {
+      background-color: #222222;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .agency-identity h3 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .agency-identity span {
+      color: #888;
+      font-size: 14px;
+    }
+    .rating-container {
+      color: #ffcc00;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rating-container span {
+      color: #aaa;
+    }
+    .address-details-block, .contact-details-block {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ccc;
+      border-top: 1px solid #2a2a2a;
+      padding-top: 14px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .detail-row i {
+      color: #7f00ff;
+      margin-top: 4px;
+      width: 16px;
+      text-align: center;
+    }
+    .detail-row a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    .detail-row a:hover {
+      color: #ff007f;
+    }
+
+    /* Action Buttons Box (Right Column) */
+    .action-buttons-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .action-tile-btn {
+      background-color: #222222;
+      border: 1px solid #333;
+      border-radius: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      padding: 20px;
+      text-align: center;
+    }
+    .action-tile-btn:hover {
+      background-color: #262626;
+      border-color: #7f00ff;
+      transform: translateY(-2px);
+    }
+    .action-tile-btn i {
+      font-size: 22px;
+      color: #7f00ff;
+    }
+    .action-tile-btn span {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive adjustments for phones/tablets */
+    @media (max-width: 768px) {
+      .info-split-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-buttons-column {
+        flex-direction: row;
+      }
+      .action-tile-btn {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="office-section-container">
+    
+    <!-- Top Header Block -->
+    <div class="header-block">
+      <div class="logo-container">
+        
+        <img src="logo.png" alt="Sanctify Digital Marketing Agency Logo">
+      </div>
+      <!-- <h2 class="main-title">Find Our Office</h2> -->
+      <!-- <p class="subtitle-text">Find Our Office</p> -->
+    </div>
+
+    <!-- Full Width Interactive Map Frame -->
+    <div class="interactive-map-frame">
+      <!-- The map element uses an ID now so its source can be managed dynamically below -->
+      <iframe id="googleMapEmbed" src="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Bottom Left Info Card & Right Stacked Buttons -->
+    <div class="info-split-grid">
+      
+      <!-- Left Column: Agency Credentials & Info -->
+      <div class="agency-card-box">
+        <div class="agency-identity">
+          <h3>Sanctify</h3>
+          <span>Digital Marketing Agency Goa</span>
+        </div>
+
+        <div class="rating-container">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <strong>4.9</strong> <span>(128 Reviews)</span>
+        </div>
+
+        <div class="address-details-block">
+          <div class="detail-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              176/1-A, MES College Rd<br>
+              Bharat Nagar Colony<br>
+              Chicalim, Goa - 403726
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-details-block">
+          <div class="detail-row">
+            <i class="fa-solid fa-phone"></i>
+            <div><a href="tel:+919923352923">+91 99233 52923</a></div>
+          </div>
+          <div class="detail-row">
+            <i class="fa-solid fa-envelope"></i>
+            <div><a href="mailto:help@sanctify.in">help@sanctify.in</a></div>
+          </div>
+          <div class="detail-row">
+            <i class="fa-solid fa-globe"></i>
+            <div><a href="https://www.sanctify.in" target="_blank">sanctify.in</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Tiles -->
+      <div class="action-buttons-column">
+        
+        <!-- IDs are attached to buttons so they update along with the coordinates configuration -->
+        <a id="directionsBtn" href="" target="_blank" class="action-tile-btn">
+          <i class="fa-solid fa-compass"></i>
+          <span>Get Directions</span>
+        </a>
+
+        <a id="openMapsBtn" href="" target="_blank" class="action-tile-btn">
+          <i class="fa-solid fa-map"></i>
+          <span>Open Google Maps</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // <!-- LOCATION CONFIGURATION -->
+    // ==========================================
+    const LATITUDE  = "15.388777540999586";
+    const LONGITUDE = "73.86409531332359";
+    const MAP_ZOOM  = "16"; 
+    // ==========================================
+
+    // Dynamic compilation logic applying variables to DOM elements
+    window.addEventListener("DOMContentLoaded", () => {
+      const coordString = `${LATITUDE},${LONGITUDE}`;
+      
+      // Update iframe source url
+      const mapEmbedUrl = `https://maps.google.com/maps?q=${coordString}&t=&z=${MAP_ZOOM}&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById("googleMapEmbed").src = mapEmbedUrl;
+
+      // Update Navigation Action Targets
+      document.getElementById("directionsBtn").href = `https://www.google.com/maps/dir/?api=1&destination=${coordString}`;
+      document.getElementById("openMapsBtn").href = `https://maps.google.com/maps?q=${coordString}`;
+    });
+  </script>
+
+</body>
+</html>
